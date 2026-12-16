@@ -1,0 +1,42 @@
+<header class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <img src="images/cambridge-logo.svg" alt="Cambridge Logo" class="brand-logo" />
+      <span>Cambridge Accreditation</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation"
+    >
+      &#9776;
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/training-centers"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Training Centers
+      </a>
+      <a
+        routerLink="/trainers"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Trainers
+      </a>
+    </nav>
+  </div>
+</header>

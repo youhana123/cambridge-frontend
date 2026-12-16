@@ -1,0 +1,12 @@
+.footer {
+  background-color: #002244;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 1.25rem 1rem;
+  font-size: 0.9rem;
+}
+
+.footer-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}

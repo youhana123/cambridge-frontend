@@ -1,0 +1,32 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Accredited Training Centers</h1>
+    <p>Browse officially accredited Cambridge training centers.</p>
+
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search training centers by name..."
+      [value]="searchTerm"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  @if (filteredCenters.length > 0) {
+    <div class="card-grid">
+      @for (center of filteredCenters; track center.id) {
+        <article class="card">
+          <h3>{{ center.name }}</h3>
+          <span class="badge-active">{{ center.accreditationStatus }}</span>
+          <p><strong>Location:</strong> {{ center.location }}</p>
+          <p>{{ center.description }}</p>
+          <p><strong>Accreditation Date:</strong> {{ center.accreditationDate }}</p>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      No accredited training centers found matching "{{ searchTerm }}".
+    </div>
+  }
+</section>

@@ -1,0 +1,32 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Accredited Trainers</h1>
+    <p>Verified trainers currently active at accredited Cambridge centers.</p>
+
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search trainers by name..."
+      [value]="searchTerm"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  @if (filteredTrainers.length > 0) {
+    <div class="card-grid">
+      @for (trainer of filteredTrainers; track trainer.id) {
+        <article class="card">
+          <h3>{{ trainer.name }}</h3>
+          <span class="badge-active">{{ trainer.accreditationStatus }}</span>
+          <p><strong>Specialization:</strong> {{ trainer.specialization }}</p>
+          <p><strong>Training Center:</strong> {{ getCenterName(trainer.trainingCenterId) }}</p>
+          <p><strong>Accreditation Date:</strong> {{ trainer.accreditationDate }}</p>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      No accredited trainers found matching "{{ searchTerm }}".
+    </div>
+  }
+</section>
