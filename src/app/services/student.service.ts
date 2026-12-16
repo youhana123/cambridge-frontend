@@ -3,9 +3,7 @@ import { Student } from '../models/student.model';
 import { STUDENTS } from '../data/students.data';
 import { TrainingCenterService } from './training-center.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class StudentService {
   private readonly centerService = inject(TrainingCenterService);
   private readonly studentsSignal = signal<Student[]>([...STUDENTS]);
@@ -30,10 +28,7 @@ export class StudentService {
     }
     const current = this.studentsSignal();
     const nextId = current.length > 0 ? Math.max(...current.map((s) => s.id)) + 1 : 1;
-    const newStudent: Student = {
-      id: nextId,
-      ...studentData
-    };
+    const newStudent: Student = { id: nextId, ...studentData };
     this.studentsSignal.update((list) => [...list, newStudent]);
     return newStudent;
   }
@@ -41,9 +36,6 @@ export class StudentService {
   updateStudent(updatedStudent: Student): boolean {
     const existing = this.getStudentById(updatedStudent.id);
     if (!existing || existing.trainingCenterId !== updatedStudent.trainingCenterId) {
-      return false;
-    }
-    if (!this.centerService.getCenterById(updatedStudent.trainingCenterId)) {
       return false;
     }
     this.studentsSignal.update((list) =>

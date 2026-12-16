@@ -1,20 +1,18 @@
 <section class="container">
   <div class="page-header">
     <h1>Training Center Dashboard</h1>
-    <p>Overview of your center profile, students, courses, and trainers.</p>
+    <p>Overview of your center profile, students, courses, trainers, and certificates.</p>
   </div>
 
   <app-center-nav></app-center-nav>
 
   @if (selectedCenter(); as center) {
-    <div class="center-profile">
-      <div class="profile-header">
-        <h2>{{ center.name }}</h2>
-        <span [class]="center.accreditationStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
-          {{ center.accreditationStatus }}
-        </span>
-      </div>
-      <p><strong>Location:</strong> {{ center.location }}</p>
+    <div class="admin-panel">
+      <h2>{{ center.name }}</h2>
+      <span [class]="center.accreditationStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
+        {{ center.accreditationStatus }}
+      </span>
+      <p style="margin-top: 0.5rem;"><strong>Location:</strong> {{ center.location }}</p>
       <p><strong>Description:</strong> {{ center.description }}</p>
       <p><strong>Accreditation Date:</strong> {{ center.accreditationDate }}</p>
     </div>
@@ -35,10 +33,13 @@
         <strong class="stat-value">{{ totalTrainers() }}</strong>
         <a routerLink="/center/trainers" class="card-link">View Trainers</a>
       </div>
+      <div class="stat-card">
+        <span class="stat-label">Certificates</span>
+        <strong class="stat-value">{{ totalCertificates() }}</strong>
+        <a routerLink="/center/certificates" class="card-link">Certificate Requests</a>
+      </div>
     </div>
   } @else {
-    <div class="empty-state">
-      Please select a training center from the selector above to view the dashboard.
-    </div>
+    <div class="empty-state">No training center is linked to this account.</div>
   }
 </section>

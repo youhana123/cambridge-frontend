@@ -1,0 +1,53 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Admin Points Configuration</h1>
+    <p>Configure weights for calculating accreditation points.</p>
+  </div>
+
+  <app-admin-nav></app-admin-nav>
+
+  @if (statusMessage) {
+    <div class="status-banner">{{ statusMessage }}</div>
+  }
+
+  <div class="admin-panel">
+    <h2>Formula</h2>
+    <p class="formula-box">
+      Points = (Certificate Count &times; Certificate Weight) + (Training Hours &times; Hour Weight)
+    </p>
+
+    <form [formGroup]="pointsForm" (ngSubmit)="onSubmit()" class="admin-form" style="margin-top: 1rem;">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="certWeight">Certificate Weight</label>
+          <input id="certWeight" type="number" min="0" formControlName="certificateWeight" />
+          @if (pointsForm.controls.certificateWeight.invalid && pointsForm.controls.certificateWeight.touched) {
+            <span class="error-msg">Certificate weight must be 0 or greater.</span>
+          }
+        </div>
+        <div class="form-field">
+          <label for="hourWeight">Training Hour Weight</label>
+          <input id="hourWeight" type="number" min="0" formControlName="hourWeight" />
+          @if (pointsForm.controls.hourWeight.invalid && pointsForm.controls.hourWeight.touched) {
+            <span class="error-msg">Hour weight must be 0 or greater.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save">Update Configuration</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="admin-panel">
+    <h2>Live Calculation Example</h2>
+    <p>
+      For <strong>{{ sampleCertificates }}</strong> certificates and <strong>{{ sampleHours }}</strong> training hours:
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 1.15rem; color: #003366;">
+      ({{ sampleCertificates }} &times; {{ certificateWeight() }}) + ({{ sampleHours }} &times; {{ hourWeight() }})
+      = <strong>{{ examplePoints }} Points</strong>
+    </p>
+  </div>
+</section>

@@ -1,14 +1,10 @@
-<nav class="admin-nav">
-  <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-    Dashboard
-  </a>
-  <a routerLink="/admin/centers" routerLinkActive="active">
-    Manage Training Centers
-  </a>
-  <a routerLink="/admin/trainers" routerLinkActive="active">
-    Manage Trainers
-  </a>
-  <a routerLink="/" class="public-link">
-    Back to Public Website
-  </a>
-</nav>
+<div class="portal-nav">
+  <nav class="portal-links">
+    <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <a routerLink="/admin/centers" routerLinkActive="active">Manage Centers</a>
+    <a routerLink="/admin/trainers" routerLinkActive="active">Manage Trainers</a>
+    <a routerLink="/admin/certificates" routerLinkActive="active">Certificates</a>
+    <a routerLink="/admin/points" routerLinkActive="active">Points Config</a>
+    <a routerLink="/" class="public-link">Back to Public Website</a>
+  </nav>
+</div>

@@ -1,0 +1,108 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Admin Certificate Management</h1>
+    <p>Review certificate requests, advance individual certificate statuses, and audit status history.</p>
+  </div>
+
+  <app-admin-nav></app-admin-nav>
+
+  @if (statusMessage) {
+    <div class="status-banner">{{ statusMessage }}</div>
+  }
+  @if (errorMessage) {
+    <div class="error-banner">{{ errorMessage }}</div>
+  }
+
+  <div class="table-wrapper">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Request ID</th>
+          <th>Training Center</th>
+          <th>Course</th>
+          <th>Requested At</th>
+          <th>Certificates</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (req of requests(); track req.id) {
+          <tr>
+            <td>#{{ req.id }}</td>
+            <td>{{ getCenterName(req.trainingCenterId) }}</td>
+            <td>{{ getCourseTitle(req.courseId) }}</td>
+            <td>{{ req.requestedAt.slice(0, 10) }}</td>
+            <td>{{ getRequestCertificates(req.id).length }}</td>
+            <td>
+              <button type="button" class="btn-edit" (click)="selectRequest(req.id)">
+                {{ selectedRequestId === req.id ? 'Viewing' : 'Open Request' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (selectedRequestId !== null) {
+    <div class="admin-panel" style="margin-top: 1.5rem;">
+      <h2>Certificates in Request #{{ selectedRequestId }}</h2>
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Cert ID</th>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Current Status</th>
+              <th>Next Action</th>
+              <th>History</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cert of getRequestCertificates(selectedRequestId); track cert.id) {
+              <tr>
+                <td>#{{ cert.id }}</td>
+                <td>{{ getStudentName(cert.studentId) }}</td>
+                <td>{{ getCourseTitle(cert.courseId) }}</td>
+                <td><span class="badge-status">{{ cert.status }}</span></td>
+                <td>
+                  @if (getNextAdminAction(cert.status); as nextStatus) {
+                    <button type="button" class="btn-action" (click)="advanceCertificate(cert)">
+                      Mark as {{ nextStatus }}
+                    </button>
+                  } @else {
+                    <span>{{ cert.status === 'Ready for Collection' ? 'Awaiting Center Collection' : 'No Admin Action' }}</span>
+                  }
+                </td>
+                <td>
+                  <button type="button" class="btn-cancel" (click)="toggleHistory(cert.id)">
+                    {{ selectedHistoryCertId === cert.id ? 'Hide History' : 'View History' }}
+                  </button>
+                </td>
+              </tr>
+              @if (selectedHistoryCertId === cert.id) {
+                <tr>
+                  <td colspan="6">
+                    @if (getHistory(cert.id).length > 0) {
+                      <ul class="history-list">
+                        @for (entry of getHistory(cert.id); track entry.id) {
+                          <li>
+                            <strong>{{ entry.changedAt.slice(0, 19).replace('T', ' ') }}</strong>
+                            — {{ entry.actorType }}: {{ entry.previousStatus }} &rarr; {{ entry.newStatus }}
+                          </li>
+                        }
+                      </ul>
+                    } @else {
+                      <span>No status transitions recorded yet.</span>
+                    }
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</section>

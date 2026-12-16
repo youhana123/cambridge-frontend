@@ -9,7 +9,6 @@
   @if (statusMessage) {
     <div class="status-banner">{{ statusMessage }}</div>
   }
-
   @if (errorMessage) {
     <div class="error-banner">{{ errorMessage }}</div>
   }
@@ -19,16 +18,15 @@
     <form [formGroup]="trainerForm" (ngSubmit)="onSubmit()" class="admin-form">
       <div class="form-row">
         <div class="form-field">
-          <label for="trainerName">Trainer Name</label>
-          <input id="trainerName" type="text" formControlName="name" placeholder="Enter trainer name" />
+          <label for="tName">Trainer Name</label>
+          <input id="tName" type="text" formControlName="name" />
           @if (trainerForm.controls.name.invalid && trainerForm.controls.name.touched) {
             <span class="error-msg">Trainer name is required.</span>
           }
         </div>
-
         <div class="form-field">
-          <label for="trainerSpec">Specialization</label>
-          <input id="trainerSpec" type="text" formControlName="specialization" placeholder="Enter specialization" />
+          <label for="tSpec">Specialization</label>
+          <input id="tSpec" type="text" formControlName="specialization" />
           @if (trainerForm.controls.specialization.invalid && trainerForm.controls.specialization.touched) {
             <span class="error-msg">Specialization is required.</span>
           }
@@ -37,41 +35,35 @@
 
       <div class="form-row">
         <div class="form-field">
-          <label for="trainerCenter">Training Center</label>
-          <select id="trainerCenter" formControlName="trainingCenterId">
-            <option [ngValue]="null" disabled>Select a training center</option>
+          <label for="tCenter">Training Center</label>
+          <select id="tCenter" formControlName="trainingCenterId">
+            <option [ngValue]="null" disabled>Select a center</option>
             @for (center of centers(); track center.id) {
-              <option [ngValue]="center.id">
-                {{ center.name }} ({{ center.accreditationStatus }})
-              </option>
+              <option [ngValue]="center.id">{{ center.name }} ({{ center.accreditationStatus }})</option>
             }
           </select>
           @if (trainerForm.controls.trainingCenterId.invalid && trainerForm.controls.trainingCenterId.touched) {
             <span class="error-msg">Training center is required.</span>
           }
         </div>
-
         <div class="form-field">
-          <label for="trainerStatus">Accreditation Status</label>
-          <select id="trainerStatus" formControlName="accreditationStatus">
+          <label for="tStatus">Status</label>
+          <select id="tStatus" formControlName="accreditationStatus">
             <option value="Active">Active</option>
             <option value="Inactive">Inactive</option>
           </select>
         </div>
-
         <div class="form-field">
-          <label for="trainerDate">Accreditation Date</label>
-          <input id="trainerDate" type="date" formControlName="accreditationDate" />
+          <label for="tDate">Accreditation Date</label>
+          <input id="tDate" type="date" formControlName="accreditationDate" />
           @if (trainerForm.controls.accreditationDate.invalid && trainerForm.controls.accreditationDate.touched) {
-            <span class="error-msg">Accreditation date is required.</span>
+            <span class="error-msg">Date is required.</span>
           }
         </div>
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn-save">
-          {{ editingTrainerId !== null ? 'Save Changes' : 'Add Trainer' }}
-        </button>
+        <button type="submit" class="btn-save">{{ editingTrainerId !== null ? 'Save Changes' : 'Add Trainer' }}</button>
         @if (editingTrainerId !== null) {
           <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
         }
@@ -86,9 +78,9 @@
           <th>ID</th>
           <th>Name</th>
           <th>Specialization</th>
-          <th>Training Center</th>
+          <th>Center</th>
           <th>Status</th>
-          <th>Accreditation Date</th>
+          <th>Date</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -108,9 +100,7 @@
             <td class="actions-cell">
               <button type="button" class="btn-edit" (click)="startEdit(trainer)">Edit</button>
               @if (trainer.accreditationStatus === 'Active') {
-                <button type="button" class="btn-withdraw" (click)="withdrawAccreditation(trainer)">
-                  Withdraw
-                </button>
+                <button type="button" class="btn-withdraw" (click)="withdrawAccreditation(trainer)">Withdraw</button>
               }
             </td>
           </tr>

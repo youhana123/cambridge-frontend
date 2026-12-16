@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { CenterNav } from '../../../components/center-nav/center-nav';
 import { Course } from '../../../models/course.model';
@@ -52,101 +52,61 @@ export class ManageCourses {
 
   readonly centerTrainers = computed(() => {
     const id = this.selectedCenterId();
-    return id !== null
-      ? this.trainerService.trainers().filter((t) => t.trainingCenterId === id)
-      : [];
+    return id !== null ? this.trainerService.trainers().filter((t) => t.trainingCenterId === id) : [];
   });
-
-  constructor() {
-    effect(() => {
-      this.selectedCenterId();
-      this.cancelEdit();
-      this.statusMessage = '';
-      this.errorMessage = '';
-    });
-  }
 
   onSearch(event: Event): void {
     this.searchTerm = (event.target as HTMLInputElement).value;
   }
 
-  getTrainerName(trainerId: number): string {
-    return this.trainerService.getTrainerById(trainerId)?.name ?? 'Unknown Trainer';
+  getTrainerName(id: number): string {
+    return this.trainerService.getTrainerById(id)?.name ?? 'Unknown Trainer';
   }
 
   get filteredCourses(): Course[] {
     const query = this.searchTerm.trim().toLowerCase();
-    return this.centerCourses().filter((course) =>
-      course.title.toLowerCase().includes(query)
-    );
+    return this.centerCourses().filter((c) => c.title.toLowerCase().includes(query));
   }
 
   onSubmit(): void {
     this.errorMessage = '';
     const centerId = this.selectedCenterId();
-    if (centerId === null) {
-      return;
-    }
-    if (this.courseForm.invalid) {
+    if (centerId === null || this.courseForm.invalid) {
       this.courseForm.markAllAsTouched();
       return;
     }
-
     const raw = this.courseForm.getRawValue();
-    const trainerId = Number(raw.trainerId);
-    const trainer = this.trainerService.getTrainerById(trainerId);
-
-    if (!trainer || trainer.trainingCenterId !== centerId) {
-      this.errorMessage = 'Selected trainer does not belong to the active training center.';
-      return;
-    }
-
     const payload = {
       title: raw.title,
       description: raw.description,
       trainingCenterId: centerId,
-      trainerId,
+      trainerId: Number(raw.trainerId),
       trainingHours: Number(raw.trainingHours),
       startDate: raw.startDate,
       endDate: raw.endDate
     };
-
     if (this.editingCourseId !== null) {
-      const updated = this.courseService.updateCourse({
-        id: this.editingCourseId,
-        ...payload
-      });
-      if (updated) {
+      const ok = this.courseService.updateCourse({ id: this.editingCourseId, ...payload });
+      if (ok) {
         this.statusMessage = 'Course updated successfully.';
         this.cancelEdit();
       } else {
-        this.errorMessage = 'Unable to update course. Check trainer, hours, and dates.';
+        this.errorMessage = 'Invalid course data or trainer.';
       }
     } else {
       const added = this.courseService.addCourse(payload);
       if (added) {
         this.statusMessage = 'Course added successfully.';
-        this.courseForm.reset({
-          title: '',
-          description: '',
-          trainerId: null,
-          trainingHours: 1,
-          startDate: '',
-          endDate: ''
-        });
+        this.courseForm.reset({ title: '', description: '', trainerId: null, trainingHours: 1, startDate: '', endDate: '' });
       } else {
-        this.errorMessage = 'Unable to add course. Check trainer, hours, and dates.';
+        this.errorMessage = 'Invalid course data or trainer.';
       }
     }
   }
 
   startEdit(course: Course): void {
-    if (course.trainingCenterId !== this.selectedCenterId()) {
-      return;
-    }
     this.editingCourseId = course.id;
     this.statusMessage = '';
-    this.errorMessage = '';
     this.courseForm.setValue({
       title: course.title,
       description: course.description,
@@ -159,24 +119,12 @@ export class ManageCourses {
 
   cancelEdit(): void {
     this.editingCourseId = null;
-    this.errorMessage = '';
-    this.courseForm.reset({
-      title: '',
-      description: '',
-      trainerId: null,
-      trainingHours: 1,
-      startDate: '',
-      endDate: ''
-    });
+    this.courseForm.reset({ title: '', description: '', trainerId: null, trainingHours: 1, startDate: '', endDate: '' });
   }
 
   removeCourse(course: Course): void {
     const centerId = this.selectedCenterId();
-    if (centerId === null || course.trainingCenterId !== centerId) {
-      return;
-    }
-    const confirmed = window.confirm(`Remove course "${course.title}"?`);
-    if (confirmed) {
+    if (centerId !== null && window.confirm(`Remove course "${course.title}"?`)) {
       this.courseService.removeCourse(course.id, centerId);
       this.statusMessage = `Course "${course.title}" removed.`;
       if (this.editingCourseId === course.id) {

@@ -1,0 +1,80 @@
+<section class="container auth-container">
+  <div class="admin-panel">
+    <h1>Sign Up</h1>
+    <div class="info-banner">
+      Registration is for demonstration purposes only. Accounts are stored temporarily in memory.
+    </div>
+
+    @if (statusMessage) {
+      <div class="status-banner">{{ statusMessage }} <a routerLink="/login">Go to Sign In</a></div>
+    }
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="admin-form">
+      <div class="form-field">
+        <label for="regUsername">Username</label>
+        <input id="regUsername" type="text" formControlName="username" placeholder="Choose a unique username" />
+        @if (registerForm.controls.username.invalid && registerForm.controls.username.touched) {
+          <span class="error-msg">Username is required.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="regPassword">Password (min 8 characters)</label>
+        <input id="regPassword" type="password" formControlName="password" placeholder="Enter password" />
+        @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('required')) {
+          <span class="error-msg">Password is required.</span>
+        }
+        @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('minlength')) {
+          <span class="error-msg">Password must be at least 8 characters.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="regConfirm">Confirm Password</label>
+        <input id="regConfirm" type="password" formControlName="confirmPassword" placeholder="Confirm password" />
+        @if (registerForm.hasError('passwordMismatch') && registerForm.controls.confirmPassword.touched) {
+          <span class="error-msg">Passwords do not match.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="regRole">Account Type</label>
+        <select id="regRole" formControlName="role">
+          <option value="TrainingCenter">Training Center</option>
+          <option value="Trainer">Trainer</option>
+        </select>
+      </div>
+
+      @if (registerForm.controls.role.value === 'TrainingCenter') {
+        <div class="form-field">
+          <label for="regCenter">Select Training Center</label>
+          <select id="regCenter" formControlName="trainingCenterId">
+            <option [ngValue]="null" disabled>-- Select Center --</option>
+            @for (center of centers(); track center.id) {
+              <option [ngValue]="center.id">{{ center.name }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <div class="form-field">
+          <label for="regTrainer">Select Trainer</label>
+          <select id="regTrainer" formControlName="trainerId">
+            <option [ngValue]="null" disabled>-- Select Trainer --</option>
+            @for (trainer of trainers(); track trainer.id) {
+              <option [ngValue]="trainer.id">{{ trainer.name }}</option>
+            }
+          </select>
+        </div>
+      }
+
+      <button type="submit" class="btn-save">Create Account</button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account? <a routerLink="/login">Sign In</a>
+    </p>
+  </div>
+</section>

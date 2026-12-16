@@ -1,7 +1,7 @@
 <section class="container">
   <div class="page-header">
     <h1>Admin Dashboard</h1>
-    <p>Live overview of Cambridge accredited training centers and trainers.</p>
+    <p>Live overview of Cambridge accredited training centers, trainers, and certificates.</p>
   </div>
 
   <app-admin-nav></app-admin-nav>
@@ -31,10 +31,10 @@
       <span class="stat-label">Inactive Trainers</span>
       <strong class="stat-value">{{ inactiveTrainers() }}</strong>
     </div>
-  </div>
-
-  <div class="quick-actions">
-    <a routerLink="/admin/centers" class="action-btn">Manage Training Centers</a>
-    <a routerLink="/admin/trainers" class="action-btn secondary">Manage Trainers</a>
+    <div class="stat-card">
+      <span class="stat-label">Total Certificates</span>
+      <strong class="stat-value">{{ totalCertificates() }}</strong>
+      <a routerLink="/admin/certificates" class="card-link">Manage Certificates</a>
+    </div>
   </div>
 </section>

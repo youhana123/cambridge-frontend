@@ -16,15 +16,14 @@
       <div class="form-row">
         <div class="form-field">
           <label for="centerName">Center Name</label>
-          <input id="centerName" type="text" formControlName="name" placeholder="Enter center name" />
+          <input id="centerName" type="text" formControlName="name" />
           @if (centerForm.controls.name.invalid && centerForm.controls.name.touched) {
             <span class="error-msg">Center name is required.</span>
           }
         </div>
-
         <div class="form-field">
           <label for="centerLocation">Location</label>
-          <input id="centerLocation" type="text" formControlName="location" placeholder="City, Country" />
+          <input id="centerLocation" type="text" formControlName="location" />
           @if (centerForm.controls.location.invalid && centerForm.controls.location.touched) {
             <span class="error-msg">Location is required.</span>
           }
@@ -32,8 +31,8 @@
       </div>
 
       <div class="form-field">
-        <label for="centerDescription">Description</label>
-        <textarea id="centerDescription" rows="3" formControlName="description" placeholder="Brief description"></textarea>
+        <label for="centerDesc">Description</label>
+        <textarea id="centerDesc" rows="2" formControlName="description"></textarea>
         @if (centerForm.controls.description.invalid && centerForm.controls.description.touched) {
           <span class="error-msg">Description is required.</span>
         }
@@ -47,7 +46,6 @@
             <option value="Inactive">Inactive</option>
           </select>
         </div>
-
         <div class="form-field">
           <label for="centerDate">Accreditation Date</label>
           <input id="centerDate" type="date" formControlName="accreditationDate" />
@@ -58,9 +56,7 @@
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn-save">
-          {{ editingCenterId !== null ? 'Save Changes' : 'Add Training Center' }}
-        </button>
+        <button type="submit" class="btn-save">{{ editingCenterId !== null ? 'Save Changes' : 'Add Center' }}</button>
         @if (editingCenterId !== null) {
           <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
         }
@@ -76,7 +72,7 @@
           <th>Name</th>
           <th>Location</th>
           <th>Status</th>
-          <th>Accreditation Date</th>
+          <th>Date</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -95,9 +91,7 @@
             <td class="actions-cell">
               <button type="button" class="btn-edit" (click)="startEdit(center)">Edit</button>
               @if (center.accreditationStatus === 'Active') {
-                <button type="button" class="btn-withdraw" (click)="withdrawAccreditation(center)">
-                  Withdraw
-                </button>
+                <button type="button" class="btn-withdraw" (click)="withdrawAccreditation(center)">Withdraw</button>
               }
             </td>
           </tr>

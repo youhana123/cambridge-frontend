@@ -45,7 +45,6 @@ body {
 .search-box:focus {
   outline: none;
   border-color: #003366;
-  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
 }
 
 .card-grid {
@@ -64,12 +63,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
 }
 
 .card h3 {
@@ -93,29 +86,6 @@ body {
   color: #166534;
 }
 
-.empty-state {
-  margin-top: 2rem;
-  padding: 2rem 1.5rem;
-  background: #ffffff;
-  border-radius: 10px;
-  text-align: center;
-  color: #64748b;
-  border: 1px dashed #cbd5e1;
-}
-
-@media (max-width: 640px) {
-  .container {
-    padding: 1.5rem 1rem;
-  }
-
-  .page-header h1 {
-    font-size: 1.6rem;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-}
 .badge-inactive {
   display: inline-block;
   width: fit-content;
@@ -125,6 +95,27 @@ body {
   font-weight: 600;
   background-color: #fee2e2;
   color: #991b1b;
+}
+
+.badge-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.empty-state {
+  margin-top: 1.5rem;
+  padding: 2rem 1.5rem;
+  background: #ffffff;
+  border-radius: 10px;
+  text-align: center;
+  color: #64748b;
+  border: 1px dashed #cbd5e1;
 }
 
 .status-banner {
@@ -143,6 +134,15 @@ body {
   border-radius: 8px;
   margin-bottom: 1.25rem;
   font-weight: 500;
+}
+
+.info-banner {
+  background-color: #eff6ff;
+  color: #1e40af;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
 }
 
 .admin-panel {
@@ -214,7 +214,8 @@ body {
 .btn-save,
 .btn-cancel,
 .btn-edit,
-.btn-withdraw {
+.btn-withdraw,
+.btn-action {
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -234,17 +235,36 @@ body {
   padding: 0.65rem 1.2rem;
 }
 
+.btn-edit {
+  background-color: #00509e;
+  color: #ffffff;
+  padding: 0.4rem 0.75rem;
+}
+
+.btn-withdraw {
+  background-color: #dc2626;
+  color: #ffffff;
+  padding: 0.4rem 0.75rem;
+}
+
+.btn-action {
+  background-color: #15803d;
+  color: #ffffff;
+  padding: 0.4rem 0.85rem;
+}
+
 .table-wrapper {
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   overflow-x: auto;
+  margin-top: 1.25rem;
 }
 
 .admin-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 680px;
+  min-width: 640px;
 }
 
 .admin-table th,
@@ -264,16 +284,108 @@ body {
 .actions-cell {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
-.btn-edit {
-  background-color: #00509e;
-  color: #ffffff;
-  padding: 0.4rem 0.75rem;
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
 }
 
-.btn-withdraw {
-  background-color: #dc2626;
+.stat-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid #003366;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-card.active-card {
+  border-left-color: #16a34a;
+}
+
+.stat-card.inactive-card {
+  border-left-color: #dc2626;
+}
+
+.stat-label {
+  color: #4b5563;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.stat-value {
+  color: #003366;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.card-link {
+  margin-top: 0.25rem;
+  color: #00509e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.portal-nav {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.portal-identity {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.portal-identity strong {
+  color: #003366;
+}
+
+.portal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.portal-links a {
+  text-decoration: none;
+  color: #003366;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.portal-links a:hover,
+.portal-links a.active {
+  background-color: #003366;
   color: #ffffff;
-  padding: 0.4rem 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
 }

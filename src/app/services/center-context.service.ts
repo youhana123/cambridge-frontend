@@ -1,30 +1,23 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject } from '@angular/core';
 import { TrainingCenter } from '../models/training-center.model';
 import { TrainingCenterService } from './training-center.service';
+import { AuthService } from './auth.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CenterContextService {
+  private readonly authService = inject(AuthService);
   private readonly centerService = inject(TrainingCenterService);
-  private readonly selectedCenterIdSignal = signal<number | null>(
-    this.centerService.centers()[0]?.id ?? null
-  );
 
-  readonly selectedCenterId = this.selectedCenterIdSignal.asReadonly();
-
-  readonly selectedCenter = computed<TrainingCenter | undefined>(() => {
-    const id = this.selectedCenterIdSignal();
-    return id !== null ? this.centerService.getCenterById(id) : undefined;
+  readonly selectedCenterId = computed<number | null>(() => {
+    const user = this.authService.currentUser();
+    if (user?.role === 'TrainingCenter' && user.trainingCenterId !== undefined) {
+      return user.trainingCenterId;
+    }
+    return null;
   });
 
-  setSelectedCenterId(centerId: number | null): void {
-    if (centerId === null) {
-      this.selectedCenterIdSignal.set(null);
-      return;
-    }
-    if (this.centerService.getCenterById(centerId)) {
-      this.selectedCenterIdSignal.set(centerId);
-    }
-  }
+  readonly selectedCenter = computed<TrainingCenter | undefined>(() => {
+    const id = this.selectedCenterId();
+    return id !== null ? this.centerService.getCenterById(id) : undefined;
+  });
 }

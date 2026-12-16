@@ -1,0 +1,95 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Certificate Requests</h1>
+    <p>Submit certificate requests for multiple students and confirm certificate collection.</p>
+  </div>
+
+  <app-center-nav></app-center-nav>
+
+  @if (statusMessage) {
+    <div class="status-banner">{{ statusMessage }}</div>
+  }
+  @if (errorMessage) {
+    <div class="error-banner">{{ errorMessage }}</div>
+  }
+
+  <div class="admin-panel">
+    <h2>Submit New Certificate Request</h2>
+    <form [formGroup]="requestForm" (ngSubmit)="onSubmit()" class="admin-form">
+      <div class="form-field">
+        <label for="reqCourse">Select Course</label>
+        <select id="reqCourse" formControlName="courseId">
+          <option [ngValue]="null" disabled>-- Select a Course --</option>
+          @for (course of courses(); track course.id) {
+            <option [ngValue]="course.id">{{ course.title }}</option>
+          }
+        </select>
+        @if (requestForm.controls.courseId.invalid && requestForm.controls.courseId.touched) {
+          <span class="error-msg">Course is required.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label>Select Students (one separate certificate generated per student)</label>
+        <div class="student-checklist">
+          @for (student of students(); track student.id) {
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                [checked]="selectedStudentIds.includes(student.id)"
+                (change)="toggleStudent(student.id, $event)"
+              />
+              <span>{{ student.fullName }} ({{ student.email }})</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save">Submit Certificate Request</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="admin-panel">
+    <h2>Generated Certificates ({{ certificates().length }})</h2>
+    @if (certificates().length > 0) {
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Cert ID</th>
+              <th>Request ID</th>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cert of certificates(); track cert.id) {
+              <tr>
+                <td>#{{ cert.id }}</td>
+                <td>#{{ cert.requestId }}</td>
+                <td>{{ getStudentName(cert.studentId) }}</td>
+                <td>{{ getCourseTitle(cert.courseId) }}</td>
+                <td><span class="badge-status">{{ cert.status }}</span></td>
+                <td>
+                  @if (cert.status === 'Ready for Collection') {
+                    <button type="button" class="btn-action" (click)="confirmCollection(cert)">
+                      Confirm Collection
+                    </button>
+                  } @else {
+                    <span>-</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">No certificates have been requested yet.</div>
+    }
+  </div>
+</section>

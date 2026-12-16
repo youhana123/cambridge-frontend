@@ -14,12 +14,8 @@ export class AssociatedTrainers {
   private readonly centerContext = inject(CenterContextService);
   private readonly trainerService = inject(TrainerService);
 
-  readonly selectedCenterId = this.centerContext.selectedCenterId;
-
   readonly trainers = computed(() => {
-    const id = this.selectedCenterId();
-    return id !== null
-      ? this.trainerService.trainers().filter((t) => t.trainingCenterId === id)
-      : [];
+    const id = this.centerContext.selectedCenterId();
+    return id !== null ? this.trainerService.trainers().filter((t) => t.trainingCenterId === id) : [];
   });
 }

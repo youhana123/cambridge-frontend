@@ -1,32 +1,14 @@
-<div class="center-bar">
-  <div class="selector-group">
-    <label for="centerSelector">Active Center Context:</label>
-    <select
-      id="centerSelector"
-      [value]="selectedCenterId() ?? ''"
-      (change)="onCenterChange($event)"
-    >
-      <option value="">-- Select a Training Center --</option>
-      @for (center of centers(); track center.id) {
-        <option [value]="center.id">
-          {{ center.name }} ({{ center.accreditationStatus }})
-        </option>
-      }
-    </select>
-  </div>
-
+<div class="portal-nav">
+  @if (selectedCenter(); as center) {
+    <div class="portal-identity">
+      Authenticated Center: <strong>{{ center.name }}</strong> ({{ center.accreditationStatus }})
+    </div>
+  }
   <nav class="portal-links">
-    <a routerLink="/center" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      Dashboard
-    </a>
-    <a routerLink="/center/students" routerLinkActive="active">
-      Manage Students
-    </a>
-    <a routerLink="/center/courses" routerLinkActive="active">
-      Manage Courses
-    </a>
-    <a routerLink="/center/trainers" routerLinkActive="active">
-      Associated Trainers
-    </a>
+    <a routerLink="/center" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <a routerLink="/center/students" routerLinkActive="active">Manage Students</a>
+    <a routerLink="/center/courses" routerLinkActive="active">Manage Courses</a>
+    <a routerLink="/center/trainers" routerLinkActive="active">Associated Trainers</a>
+    <a routerLink="/center/certificates" routerLinkActive="active">Certificates</a>
   </nav>
 </div>

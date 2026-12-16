@@ -13,8 +13,8 @@ import { TrainingCenterService } from '../../../services/training-center.service
 })
 export class ManageCenters {
   private readonly centerService = inject(TrainingCenterService);
-
   readonly centers = this.centerService.centers;
+
   editingCenterId: number | null = null;
   statusMessage = '';
 
@@ -31,26 +31,15 @@ export class ManageCenters {
       this.centerForm.markAllAsTouched();
       return;
     }
-
     const formValue = this.centerForm.getRawValue();
-
     if (this.editingCenterId !== null) {
-      this.centerService.updateCenter({
-        id: this.editingCenterId,
-        ...formValue
-      });
+      this.centerService.updateCenter({ id: this.editingCenterId, ...formValue });
       this.statusMessage = 'Training center updated successfully.';
       this.cancelEdit();
     } else {
       this.centerService.addCenter(formValue);
       this.statusMessage = 'Training center added successfully.';
-      this.centerForm.reset({
-        name: '',
-        location: '',
-        description: '',
-        accreditationStatus: 'Active',
-        accreditationDate: ''
-      });
+      this.centerForm.reset({ name: '', location: '', description: '', accreditationStatus: 'Active', accreditationDate: '' });
     }
   }
 
@@ -68,20 +57,11 @@ export class ManageCenters {
 
   cancelEdit(): void {
     this.editingCenterId = null;
-    this.centerForm.reset({
-      name: '',
-      location: '',
-      description: '',
-      accreditationStatus: 'Active',
-      accreditationDate: ''
-    });
+    this.centerForm.reset({ name: '', location: '', description: '', accreditationStatus: 'Active', accreditationDate: '' });
   }
 
   withdrawAccreditation(center: TrainingCenter): void {
-    const confirmed = window.confirm(
-      `Withdraw accreditation for "${center.name}"? This will hide the center and its trainers from public pages.`
-    );
-    if (confirmed) {
+    if (window.confirm(`Withdraw accreditation for "${center.name}"?`)) {
       this.centerService.withdrawAccreditation(center.id);
       this.statusMessage = `Accreditation withdrawn for "${center.name}".`;
       if (this.editingCenterId === center.id) {

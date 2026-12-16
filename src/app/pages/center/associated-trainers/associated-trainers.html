@@ -1,33 +1,25 @@
 <section class="container">
   <div class="page-header">
     <h1>Associated Trainers</h1>
-    <p>Read-only list of trainers associated with the selected training center.</p>
+    <p>Read-only list of trainers associated with your training center.</p>
   </div>
 
   <app-center-nav></app-center-nav>
 
-  @if (selectedCenterId() !== null) {
-    @if (trainers().length > 0) {
-      <div class="card-grid">
-        @for (trainer of trainers(); track trainer.id) {
-          <article class="card">
-            <h3>{{ trainer.name }}</h3>
-            <span [class]="trainer.accreditationStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
-              {{ trainer.accreditationStatus }}
-            </span>
-            <p><strong>Specialization:</strong> {{ trainer.specialization }}</p>
-            <p><strong>Accreditation Date:</strong> {{ trainer.accreditationDate }}</p>
-          </article>
-        }
-      </div>
-    } @else {
-      <div class="empty-state">
-        No trainers are currently associated with this training center.
-      </div>
-    }
-  } @else {
-    <div class="empty-state">
-      Please select a training center from the selector above to view associated trainers.
+  @if (trainers().length > 0) {
+    <div class="card-grid">
+      @for (trainer of trainers(); track trainer.id) {
+        <article class="card">
+          <h3>{{ trainer.name }}</h3>
+          <span [class]="trainer.accreditationStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
+            {{ trainer.accreditationStatus }}
+          </span>
+          <p><strong>Specialization:</strong> {{ trainer.specialization }}</p>
+          <p><strong>Accreditation Date:</strong> {{ trainer.accreditationDate }}</p>
+        </article>
+      }
     </div>
+  } @else {
+    <div class="empty-state">No trainers are currently associated with this training center.</div>
   }
 </section>

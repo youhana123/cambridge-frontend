@@ -4,9 +4,7 @@ import { COURSES } from '../data/courses.data';
 import { TrainingCenterService } from './training-center.service';
 import { TrainerService } from './trainer.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CourseService {
   private readonly centerService = inject(TrainingCenterService);
   private readonly trainerService = inject(TrainerService);
@@ -22,6 +20,10 @@ export class CourseService {
     return this.coursesSignal().filter((course) => course.trainingCenterId === centerId);
   }
 
+  getCoursesByTrainer(trainerId: number): Course[] {
+    return this.coursesSignal().filter((course) => course.trainerId === trainerId);
+  }
+
   getCourseById(id: number): Course | undefined {
     return this.coursesSignal().find((course) => course.id === id);
   }
@@ -32,10 +34,7 @@ export class CourseService {
     if (!center || !trainer || trainer.trainingCenterId !== course.trainingCenterId) {
       return false;
     }
-    if (course.trainingHours <= 0) {
-      return false;
-    }
-    if (!course.startDate || !course.endDate || course.endDate < course.startDate) {
+    if (course.trainingHours <= 0 || !course.startDate || !course.endDate || course.endDate < course.startDate) {
       return false;
     }
     return true;
@@ -47,20 +46,14 @@ export class CourseService {
     }
     const current = this.coursesSignal();
     const nextId = current.length > 0 ? Math.max(...current.map((c) => c.id)) + 1 : 1;
-    const newCourse: Course = {
-      id: nextId,
-      ...courseData
-    };
+    const newCourse: Course = { id: nextId, ...courseData };
     this.coursesSignal.update((list) => [...list, newCourse]);
     return newCourse;
   }
 
   updateCourse(updatedCourse: Course): boolean {
     const existing = this.getCourseById(updatedCourse.id);
-    if (!existing || existing.trainingCenterId !== updatedCourse.trainingCenterId) {
-      return false;
-    }
-    if (!this.isValidCourse(updatedCourse)) {
+    if (!existing || existing.trainingCenterId !== updatedCourse.trainingCenterId || !this.isValidCourse(updatedCourse)) {
       return false;
     }
     this.coursesSignal.update((list) =>

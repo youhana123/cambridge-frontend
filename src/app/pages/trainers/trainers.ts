@@ -16,8 +16,7 @@ export class Trainers {
   searchTerm = '';
 
   onSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.searchTerm = input.value;
+    this.searchTerm = (event.target as HTMLInputElement).value;
   }
 
   getCenterName(centerId: number): string {

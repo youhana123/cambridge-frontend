@@ -6,16 +6,6 @@
 .not-found h1 {
   font-size: 4rem;
   color: #003366;
-  line-height: 1;
-}
-
-.not-found h2 {
-  color: #1f2937;
-  margin: 0.75rem 0 0.5rem;
-}
-
-.not-found p {
-  color: #6b7280;
 }
 
 .back-link {
@@ -27,8 +17,4 @@
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
-}
-
-.back-link:hover {
-  background-color: #00509e;
 }

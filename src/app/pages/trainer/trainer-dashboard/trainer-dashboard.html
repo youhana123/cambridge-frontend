@@ -1,0 +1,40 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Trainer Dashboard</h1>
+    <p>Read-only overview of your assigned courses, related students, and certificates.</p>
+  </div>
+
+  <app-trainer-nav></app-trainer-nav>
+
+  @if (trainer(); as t) {
+    <div class="admin-panel">
+      <h2>{{ t.name }}</h2>
+      <span [class]="t.accreditationStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
+        {{ t.accreditationStatus }}
+      </span>
+      <p style="margin-top: 0.5rem;"><strong>Specialization:</strong> {{ t.specialization }}</p>
+      <p><strong>Training Center:</strong> {{ centerName() }}</p>
+      <p><strong>Accreditation Date:</strong> {{ t.accreditationDate }}</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Assigned Courses</span>
+        <strong class="stat-value">{{ totalCourses() }}</strong>
+        <a routerLink="/trainer/courses" class="card-link">View My Courses</a>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Related Students</span>
+        <strong class="stat-value">{{ totalStudents() }}</strong>
+        <a routerLink="/trainer/students" class="card-link">View My Students</a>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Related Certificates</span>
+        <strong class="stat-value">{{ totalCertificates() }}</strong>
+        <a routerLink="/trainer/certificates" class="card-link">View My Certificates</a>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-state">No trainer profile is linked to this account.</div>
+  }
+</section>

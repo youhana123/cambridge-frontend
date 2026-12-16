@@ -3,23 +3,16 @@ import { Trainer } from '../models/trainer.model';
 import { TRAINERS } from '../data/trainers.data';
 import { TrainingCenterService } from './training-center.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class TrainerService {
   private readonly centerService = inject(TrainingCenterService);
   private readonly trainersSignal = signal<Trainer[]>([...TRAINERS]);
 
   readonly trainers = this.trainersSignal.asReadonly();
-
   readonly publicTrainers = computed(() => {
-    const activeCenterIds = new Set(
-      this.centerService.publicCenters().map((center) => center.id)
-    );
+    const activeCenterIds = new Set(this.centerService.publicCenters().map((center) => center.id));
     return this.trainersSignal().filter(
-      (trainer) =>
-        trainer.accreditationStatus === 'Active' &&
-        activeCenterIds.has(trainer.trainingCenterId)
+      (trainer) => trainer.accreditationStatus === 'Active' && activeCenterIds.has(trainer.trainingCenterId)
     );
   });
 
@@ -41,10 +34,7 @@ export class TrainerService {
     }
     const current = this.trainersSignal();
     const nextId = current.length > 0 ? Math.max(...current.map((t) => t.id)) + 1 : 1;
-    const newTrainer: Trainer = {
-      id: nextId,
-      ...trainerData
-    };
+    const newTrainer: Trainer = { id: nextId, ...trainerData };
     this.trainersSignal.update((list) => [...list, newTrainer]);
     return newTrainer;
   }
@@ -62,14 +52,11 @@ export class TrainerService {
   }
 
   withdrawAccreditation(id: number): boolean {
-    const exists = this.trainersSignal().some((t) => t.id === id);
-    if (!exists) {
+    if (!this.trainersSignal().some((t) => t.id === id)) {
       return false;
     }
     this.trainersSignal.update((list) =>
-      list.map((trainer) =>
-        trainer.id === id ? { ...trainer, accreditationStatus: 'Inactive' } : trainer
-      )
+      list.map((trainer) => (trainer.id === id ? { ...trainer, accreditationStatus: 'Inactive' } : trainer))
     );
     return true;
   }

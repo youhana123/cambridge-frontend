@@ -1,0 +1,22 @@
+.auth-container {
+  max-width: 480px;
+}
+
+.auth-sub {
+  color: #4b5563;
+  margin-bottom: 1.25rem;
+}
+
+.demo-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.switch-link {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}

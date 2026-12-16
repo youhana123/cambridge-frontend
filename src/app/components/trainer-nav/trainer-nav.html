@@ -1,0 +1,13 @@
+<div class="portal-nav">
+  @if (selectedTrainer(); as trainer) {
+    <div class="portal-identity">
+      Authenticated Trainer: <strong>{{ trainer.name }}</strong> ({{ trainer.accreditationStatus }})
+    </div>
+  }
+  <nav class="portal-links">
+    <a routerLink="/trainer" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <a routerLink="/trainer/courses" routerLinkActive="active">My Courses</a>
+    <a routerLink="/trainer/students" routerLinkActive="active">My Students</a>
+    <a routerLink="/trainer/certificates" routerLinkActive="active">My Certificates</a>
+  </nav>
+</div>

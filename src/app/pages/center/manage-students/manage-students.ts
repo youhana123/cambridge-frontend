@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CenterNav } from '../../../components/center-nav/center-nav';
 import { Student } from '../../../models/student.model';
@@ -32,70 +32,37 @@ export class ManageStudents {
     return id !== null ? this.studentService.getStudentsByCenter(id) : [];
   });
 
-  constructor() {
-    effect(() => {
-      this.selectedCenterId();
-      this.cancelEdit();
-      this.statusMessage = '';
-    });
-  }
-
   onSearch(event: Event): void {
     this.searchTerm = (event.target as HTMLInputElement).value;
   }
 
   get filteredStudents(): Student[] {
     const query = this.searchTerm.trim().toLowerCase();
-    return this.centerStudents().filter((student) =>
-      student.fullName.toLowerCase().includes(query)
-    );
+    return this.centerStudents().filter((s) => s.fullName.toLowerCase().includes(query));
   }
 
   onSubmit(): void {
     const centerId = this.selectedCenterId();
-    if (centerId === null) {
-      return;
-    }
-    if (this.studentForm.invalid) {
+    if (centerId === null || this.studentForm.invalid) {
       this.studentForm.markAllAsTouched();
       return;
     }
-
     const raw = this.studentForm.getRawValue();
-
     if (this.editingStudentId !== null) {
-      const updated = this.studentService.updateStudent({
-        id: this.editingStudentId,
-        ...raw,
-        trainingCenterId: centerId
-      });
-      if (updated) {
-        this.statusMessage = 'Student updated successfully.';
-        this.cancelEdit();
-      }
+      this.studentService.updateStudent({ id: this.editingStudentId, ...raw, trainingCenterId: centerId });
+      this.statusMessage = 'Student updated successfully.';
+      this.cancelEdit();
     } else {
-      const added = this.studentService.addStudent({
-        ...raw,
-        trainingCenterId: centerId
-      });
-      if (added) {
-        this.statusMessage = 'Student added successfully.';
-        this.studentForm.reset({ fullName: '', email: '', phone: '' });
-      }
+      this.studentService.addStudent({ ...raw, trainingCenterId: centerId });
+      this.statusMessage = 'Student added successfully.';
+      this.studentForm.reset({ fullName: '', email: '', phone: '' });
     }
   }
 
   startEdit(student: Student): void {
-    if (student.trainingCenterId !== this.selectedCenterId()) {
-      return;
-    }
     this.editingStudentId = student.id;
     this.statusMessage = '';
-    this.studentForm.setValue({
-      fullName: student.fullName,
-      email: student.email,
-      phone: student.phone
-    });
+    this.studentForm.setValue({ fullName: student.fullName, email: student.email, phone: student.phone });
   }
 
   cancelEdit(): void {
@@ -105,11 +72,7 @@ export class ManageStudents {
 
   removeStudent(student: Student): void {
     const centerId = this.selectedCenterId();
-    if (centerId === null || student.trainingCenterId !== centerId) {
-      return;
-    }
-    const confirmed = window.confirm(`Remove student "${student.fullName}"?`);
-    if (confirmed) {
+    if (centerId !== null && window.confirm(`Remove student "${student.fullName}"?`)) {
       this.studentService.removeStudent(student.id, centerId);
       this.statusMessage = `Student "${student.fullName}" removed.`;
       if (this.editingStudentId === student.id) {

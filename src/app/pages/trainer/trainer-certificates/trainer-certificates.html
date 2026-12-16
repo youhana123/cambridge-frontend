@@ -1,0 +1,32 @@
+<section class="container">
+  <div class="page-header">
+    <h1>My Certificates</h1>
+    <p>Read-only list of certificates related to your assigned courses.</p>
+  </div>
+
+  <app-trainer-nav></app-trainer-nav>
+
+  @if (certificates().length > 0) {
+    <div class="table-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Cert ID</th><th>Request ID</th><th>Student</th><th>Course</th><th>Status</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+          @for (cert of certificates(); track cert.id) {
+            <tr>
+              <td>#{{ cert.id }}</td>
+              <td>#{{ cert.requestId }}</td>
+              <td>{{ getStudentName(cert.studentId) }}</td>
+              <td>{{ getCourseTitle(cert.courseId) }}</td>
+              <td><span class="badge-status">{{ cert.status }}</span></td>
+              <td>{{ cert.createdAt.slice(0, 10) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">No certificates are currently associated with your courses.</div>
+  }
+</section>

@@ -1,0 +1,23 @@
+<section class="container">
+  <div class="page-header">
+    <h1>My Courses</h1>
+    <p>Read-only list of courses assigned to you.</p>
+  </div>
+
+  <app-trainer-nav></app-trainer-nav>
+
+  @if (courses().length > 0) {
+    <div class="card-grid">
+      @for (course of courses(); track course.id) {
+        <article class="card">
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description }}</p>
+          <p><strong>Training Hours:</strong> {{ course.trainingHours }}</p>
+          <p><strong>Dates:</strong> {{ course.startDate }} to {{ course.endDate }}</p>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">No courses are currently assigned to you.</div>
+  }
+</section>

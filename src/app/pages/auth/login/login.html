@@ -1,0 +1,41 @@
+<section class="container auth-container">
+  <div class="admin-panel">
+    <h1>Sign In</h1>
+    <p class="auth-sub">Sign in to access your Cambridge portal.</p>
+
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="admin-form">
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" placeholder="Enter username" />
+        @if (loginForm.controls.username.invalid && loginForm.controls.username.touched) {
+          <span class="error-msg">Username is required.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Enter password" />
+        @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+          <span class="error-msg">Password is required.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-save">Sign In</button>
+    </form>
+
+    <div class="demo-box">
+      <strong>Demo Accounts:</strong>
+      <p>Admin: <code>admin</code> / <code>Admin123!</code></p>
+      <p>Training Center: <code>center</code> / <code>Center123!</code></p>
+      <p>Trainer: <code>trainer</code> / <code>Trainer123!</code></p>
+    </div>
+
+    <p class="switch-link">
+      Don't have an account? <a routerLink="/register">Sign Up</a>
+    </p>
+  </div>
+</section>

@@ -10,7 +10,6 @@
   height: 72px;
   margin-bottom: 1rem;
   border-radius: 14px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
 .hero-content h1 {
@@ -38,7 +37,6 @@
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
-  transition: opacity 0.2s ease;
 }
 
 .btn-primary {
@@ -49,11 +47,6 @@
 .btn-secondary {
   border: 2px solid #ffffff;
   color: #ffffff;
-}
-
-.btn-primary:hover,
-.btn-secondary:hover {
-  opacity: 0.9;
 }
 
 .highlights {
@@ -74,19 +67,4 @@
   color: #003366;
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
-}
-
-.highlight-card p {
-  color: #4b5563;
-  font-size: 0.95rem;
-}
-
-@media (max-width: 640px) {
-  .hero {
-    padding: 3rem 1rem;
-  }
-
-  .hero-content h1 {
-    font-size: 1.75rem;
-  }
 }

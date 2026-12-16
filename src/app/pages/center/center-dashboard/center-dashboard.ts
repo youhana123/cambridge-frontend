@@ -5,6 +5,7 @@ import { CenterContextService } from '../../../services/center-context.service';
 import { StudentService } from '../../../services/student.service';
 import { CourseService } from '../../../services/course.service';
 import { TrainerService } from '../../../services/trainer.service';
+import { CertificateService } from '../../../services/certificate.service';
 
 @Component({
   selector: 'app-center-dashboard',
@@ -18,6 +19,7 @@ export class CenterDashboard {
   private readonly studentService = inject(StudentService);
   private readonly courseService = inject(CourseService);
   private readonly trainerService = inject(TrainerService);
+  private readonly certificateService = inject(CertificateService);
 
   readonly selectedCenter = this.centerContext.selectedCenter;
 
@@ -33,8 +35,11 @@ export class CenterDashboard {
 
   readonly totalTrainers = computed(() => {
     const id = this.centerContext.selectedCenterId();
-    return id !== null
-      ? this.trainerService.trainers().filter((t) => t.trainingCenterId === id).length
-      : 0;
+    return id !== null ? this.trainerService.trainers().filter((t) => t.trainingCenterId === id).length : 0;
+  });
+
+  readonly totalCertificates = computed(() => {
+    const id = this.centerContext.selectedCenterId();
+    return id !== null ? this.certificateService.getCertificatesByCenter(id).length : 0;
   });
 }
