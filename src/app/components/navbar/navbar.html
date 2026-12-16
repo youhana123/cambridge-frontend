@@ -16,6 +16,13 @@
 
     <nav class="nav-links" [class.open]="menuOpen">
       <a
+        routerLink="/admin"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Admin
+      </a>
+      <a
         routerLink="/"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"

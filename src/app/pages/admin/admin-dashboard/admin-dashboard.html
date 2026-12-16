@@ -1,0 +1,40 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Live overview of Cambridge accredited training centers and trainers.</p>
+  </div>
+
+  <app-admin-nav></app-admin-nav>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Total Training Centers</span>
+      <strong class="stat-value">{{ totalCenters() }}</strong>
+    </div>
+    <div class="stat-card active-card">
+      <span class="stat-label">Active Training Centers</span>
+      <strong class="stat-value">{{ activeCenters() }}</strong>
+    </div>
+    <div class="stat-card inactive-card">
+      <span class="stat-label">Inactive Training Centers</span>
+      <strong class="stat-value">{{ inactiveCenters() }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total Trainers</span>
+      <strong class="stat-value">{{ totalTrainers() }}</strong>
+    </div>
+    <div class="stat-card active-card">
+      <span class="stat-label">Active Trainers</span>
+      <strong class="stat-value">{{ activeTrainers() }}</strong>
+    </div>
+    <div class="stat-card inactive-card">
+      <span class="stat-label">Inactive Trainers</span>
+      <strong class="stat-value">{{ inactiveTrainers() }}</strong>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a routerLink="/admin/centers" class="action-btn">Manage Training Centers</a>
+    <a routerLink="/admin/trainers" class="action-btn secondary">Manage Trainers</a>
+  </div>
+</section>

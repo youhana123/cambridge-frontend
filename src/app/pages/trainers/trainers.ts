@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Trainer } from '../../models/trainer.model';
-import { TrainingCenter } from '../../models/training-center.model';
-import { TRAINERS } from '../../data/trainers.data';
-import { TRAINING_CENTERS } from '../../data/training-centers.data';
+import { TrainerService } from '../../services/trainer.service';
+import { TrainingCenterService } from '../../services/training-center.service';
 
 @Component({
   selector: 'app-trainers',
@@ -12,31 +11,23 @@ import { TRAINING_CENTERS } from '../../data/training-centers.data';
   styleUrl: './trainers.css'
 })
 export class Trainers {
+  private readonly trainerService = inject(TrainerService);
+  private readonly centerService = inject(TrainingCenterService);
   searchTerm = '';
-  trainers: Trainer[] = TRAINERS;
-  centers: TrainingCenter[] = TRAINING_CENTERS;
 
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchTerm = input.value;
   }
 
-  getCenterById(centerId: number): TrainingCenter | undefined {
-    return this.centers.find((center) => center.id === centerId);
-  }
-
   getCenterName(centerId: number): string {
-    return this.getCenterById(centerId)?.name ?? 'Unknown Center';
+    return this.centerService.getCenterById(centerId)?.name ?? 'Unknown Center';
   }
 
   get filteredTrainers(): Trainer[] {
     const query = this.searchTerm.trim().toLowerCase();
-    return this.trainers.filter((trainer) => {
-      const center = this.getCenterById(trainer.trainingCenterId);
-      const isCenterActive = center?.accreditationStatus === 'Active';
-      const isTrainerActive = trainer.accreditationStatus === 'Active';
-      const matchesSearch = trainer.name.toLowerCase().includes(query);
-      return isTrainerActive && isCenterActive && matchesSearch;
-    });
+    return this.trainerService
+      .getPublicTrainers()
+      .filter((trainer) => trainer.name.toLowerCase().includes(query));
   }
 }

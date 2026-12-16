@@ -1,0 +1,108 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Manage Training Centers</h1>
+    <p>Add, edit, or withdraw accreditation for Cambridge training centers.</p>
+  </div>
+
+  <app-admin-nav></app-admin-nav>
+
+  @if (statusMessage) {
+    <div class="status-banner">{{ statusMessage }}</div>
+  }
+
+  <div class="admin-panel">
+    <h2>{{ editingCenterId !== null ? 'Edit Training Center' : 'Add New Training Center' }}</h2>
+    <form [formGroup]="centerForm" (ngSubmit)="onSubmit()" class="admin-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="centerName">Center Name</label>
+          <input id="centerName" type="text" formControlName="name" placeholder="Enter center name" />
+          @if (centerForm.controls.name.invalid && centerForm.controls.name.touched) {
+            <span class="error-msg">Center name is required.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="centerLocation">Location</label>
+          <input id="centerLocation" type="text" formControlName="location" placeholder="City, Country" />
+          @if (centerForm.controls.location.invalid && centerForm.controls.location.touched) {
+            <span class="error-msg">Location is required.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="centerDescription">Description</label>
+        <textarea id="centerDescription" rows="3" formControlName="description" placeholder="Brief description"></textarea>
+        @if (centerForm.controls.description.invalid && centerForm.controls.description.touched) {
+          <span class="error-msg">Description is required.</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="centerStatus">Accreditation Status</label>
+          <select id="centerStatus" formControlName="accreditationStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="centerDate">Accreditation Date</label>
+          <input id="centerDate" type="date" formControlName="accreditationDate" />
+          @if (centerForm.controls.accreditationDate.invalid && centerForm.controls.accreditationDate.touched) {
+            <span class="error-msg">Accreditation date is required.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save">
+          {{ editingCenterId !== null ? 'Save Changes' : 'Add Training Center' }}
+        </button>
+        @if (editingCenterId !== null) {
+          <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Accreditation Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (center of centers(); track center.id) {
+          <tr>
+            <td>{{ center.id }}</td>
+            <td>{{ center.name }}</td>
+            <td>{{ center.location }}</td>
+            <td>
+              <span [class]="center.accreditationStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
+                {{ center.accreditationStatus }}
+              </span>
+            </td>
+            <td>{{ center.accreditationDate }}</td>
+            <td class="actions-cell">
+              <button type="button" class="btn-edit" (click)="startEdit(center)">Edit</button>
+              @if (center.accreditationStatus === 'Active') {
+                <button type="button" class="btn-withdraw" (click)="withdrawAccreditation(center)">
+                  Withdraw
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
