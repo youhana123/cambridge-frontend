@@ -1,0 +1,144 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Manage Courses</h1>
+    <p>Create, edit, search, and remove courses for the selected training center.</p>
+  </div>
+
+  <app-center-nav></app-center-nav>
+
+  @if (selectedCenterId() !== null) {
+    @if (statusMessage) {
+      <div class="status-banner">{{ statusMessage }}</div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <div class="admin-panel">
+      <h2>{{ editingCourseId !== null ? 'Edit Course' : 'Add New Course' }}</h2>
+      <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="admin-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="courseTitle">Course Title</label>
+            <input id="courseTitle" type="text" formControlName="title" placeholder="Enter course title" />
+            @if (courseForm.controls.title.invalid && courseForm.controls.title.touched) {
+              <span class="error-msg">Course title is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="courseTrainer">Associated Trainer</label>
+            <select id="courseTrainer" formControlName="trainerId">
+              <option [ngValue]="null" disabled>Select a trainer</option>
+              @for (trainer of centerTrainers(); track trainer.id) {
+                <option [ngValue]="trainer.id">
+                  {{ trainer.name }} ({{ trainer.accreditationStatus }})
+                </option>
+              }
+            </select>
+            @if (courseForm.controls.trainerId.invalid && courseForm.controls.trainerId.touched) {
+              <span class="error-msg">Trainer is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="courseHours">Training Hours</label>
+            <input id="courseHours" type="number" min="1" formControlName="trainingHours" />
+            @if (courseForm.controls.trainingHours.invalid && courseForm.controls.trainingHours.touched) {
+              <span class="error-msg">Training hours must be greater than 0.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="courseDesc">Description</label>
+          <textarea id="courseDesc" rows="2" formControlName="description" placeholder="Course summary"></textarea>
+          @if (courseForm.controls.description.invalid && courseForm.controls.description.touched) {
+            <span class="error-msg">Description is required.</span>
+          }
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="startDate">Start Date</label>
+            <input id="startDate" type="date" formControlName="startDate" />
+            @if (courseForm.controls.startDate.invalid && courseForm.controls.startDate.touched) {
+              <span class="error-msg">Start date is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="endDate">End Date</label>
+            <input id="endDate" type="date" formControlName="endDate" />
+            @if (courseForm.controls.endDate.invalid && courseForm.controls.endDate.touched) {
+              <span class="error-msg">End date is required.</span>
+            }
+            @if (courseForm.hasError('invalidDateRange') && courseForm.controls.endDate.touched) {
+              <span class="error-msg">End date cannot be earlier than start date.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-save">
+            {{ editingCourseId !== null ? 'Save Changes' : 'Add Course' }}
+          </button>
+          @if (editingCourseId !== null) {
+            <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+    </div>
+
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search courses by title..."
+      [value]="searchTerm"
+      (input)="onSearch($event)"
+    />
+
+    @if (filteredCourses.length > 0) {
+      <div class="table-wrapper" style="margin-top: 1.25rem;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Trainer</th>
+              <th>Hours</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (course of filteredCourses; track course.id) {
+              <tr>
+                <td>{{ course.id }}</td>
+                <td>{{ course.title }}</td>
+                <td>{{ getTrainerName(course.trainerId) }}</td>
+                <td>{{ course.trainingHours }}</td>
+                <td>{{ course.startDate }}</td>
+                <td>{{ course.endDate }}</td>
+                <td class="actions-cell">
+                  <button type="button" class="btn-edit" (click)="startEdit(course)">Edit</button>
+                  <button type="button" class="btn-withdraw" (click)="removeCourse(course)">Remove</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        No courses found for this training center.
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      Please select a training center from the selector above to manage courses.
+    </div>
+  }
+</section>

@@ -1,0 +1,32 @@
+<div class="center-bar">
+  <div class="selector-group">
+    <label for="centerSelector">Active Center Context:</label>
+    <select
+      id="centerSelector"
+      [value]="selectedCenterId() ?? ''"
+      (change)="onCenterChange($event)"
+    >
+      <option value="">-- Select a Training Center --</option>
+      @for (center of centers(); track center.id) {
+        <option [value]="center.id">
+          {{ center.name }} ({{ center.accreditationStatus }})
+        </option>
+      }
+    </select>
+  </div>
+
+  <nav class="portal-links">
+    <a routerLink="/center" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
+    </a>
+    <a routerLink="/center/students" routerLinkActive="active">
+      Manage Students
+    </a>
+    <a routerLink="/center/courses" routerLinkActive="active">
+      Manage Courses
+    </a>
+    <a routerLink="/center/trainers" routerLinkActive="active">
+      Associated Trainers
+    </a>
+  </nav>
+</div>

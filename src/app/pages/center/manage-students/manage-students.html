@@ -1,0 +1,103 @@
+<section class="container">
+  <div class="page-header">
+    <h1>Manage Students</h1>
+    <p>Add, edit, search, and remove students for the selected training center.</p>
+  </div>
+
+  <app-center-nav></app-center-nav>
+
+  @if (selectedCenterId() !== null) {
+    @if (statusMessage) {
+      <div class="status-banner">{{ statusMessage }}</div>
+    }
+
+    <div class="admin-panel">
+      <h2>{{ editingStudentId !== null ? 'Edit Student' : 'Add New Student' }}</h2>
+      <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="admin-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="studentName">Full Name</label>
+            <input id="studentName" type="text" formControlName="fullName" placeholder="Enter full name" />
+            @if (studentForm.controls.fullName.invalid && studentForm.controls.fullName.touched) {
+              <span class="error-msg">Full name is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="studentEmail">Email</label>
+            <input id="studentEmail" type="email" formControlName="email" placeholder="student@example.com" />
+            @if (studentForm.controls.email.touched && studentForm.controls.email.hasError('required')) {
+              <span class="error-msg">Email is required.</span>
+            }
+            @if (studentForm.controls.email.touched && studentForm.controls.email.hasError('email')) {
+              <span class="error-msg">Enter a valid email address.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="studentPhone">Phone Number</label>
+            <input id="studentPhone" type="text" formControlName="phone" placeholder="+962..." />
+            @if (studentForm.controls.phone.invalid && studentForm.controls.phone.touched) {
+              <span class="error-msg">Phone number is required.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-save">
+            {{ editingStudentId !== null ? 'Save Changes' : 'Add Student' }}
+          </button>
+          @if (editingStudentId !== null) {
+            <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+    </div>
+
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search students by name..."
+      [value]="searchTerm"
+      (input)="onSearch($event)"
+    />
+
+    @if (filteredStudents.length > 0) {
+      <div class="table-wrapper" style="margin-top: 1.25rem;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of filteredStudents; track student.id) {
+              <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.fullName }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.phone }}</td>
+                <td class="actions-cell">
+                  <button type="button" class="btn-edit" (click)="startEdit(student)">Edit</button>
+                  <button type="button" class="btn-withdraw" (click)="removeStudent(student)">Remove</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        No students found for this training center.
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      Please select a training center from the selector above to manage students.
+    </div>
+  }
+</section>
